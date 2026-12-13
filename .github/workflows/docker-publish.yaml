@@ -1,0 +1,29 @@
+name: Build y push a Docker Hub
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+env:
+  IMAGEN: robpae/ms-chao
+
+jobs:
+  build-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Login en Docker Hub
+        run: echo "${{ secrets.DOCKERHUB_PAT }}" | docker login -u robpae --password-stdin
+
+      - name: Construir imagen
+        run: docker build -t $IMAGEN:${{ github.run_id }} .
+
+      - name: Subir imagen
+        run: docker push $IMAGEN:${{ github.run_id }}
