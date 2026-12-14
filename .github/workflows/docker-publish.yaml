@@ -17,7 +17,7 @@ jobs:
 
     steps:
       - name: Descargar el código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Login en Docker Hub
         run: echo "${{ secrets.DOCKERHUB_PAT }}" | docker login -u robpae --password-stdin
