@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: ms-chao
-          image: robpae/ms-chao:49186202759
+          image: robpae/ms-chao:49670696012
           ports:
             - containerPort: 8000
           envFrom:
