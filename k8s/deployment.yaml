@@ -18,6 +18,9 @@ spec:
           image: robpae/ms-chao:49186202759
           ports:
             - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: ms-chao-config  
           resources:
             requests:
               cpu: "100m"

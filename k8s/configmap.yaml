@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ms-chao-config
+  namespace: rob-pae-dev
+data:
+  HOLA_URL: "http://ms-hola:8000"
