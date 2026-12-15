@@ -1,0 +1,11 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: ms-chao
+  namespace: rob-pae-dev
+spec:
+  to:
+    kind: Service
+    name: ms-chao
+  port:
+    targetPort: 8000
