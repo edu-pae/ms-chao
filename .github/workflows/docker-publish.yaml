@@ -1,4 +1,4 @@
-name: Build y push a Docker Hub
+name: CI/CD ms-chao
 
 on:
   push:
@@ -10,11 +10,12 @@ permissions:
 
 env:
   IMAGEN: robpae/ms-chao
+  NAMESPACE: rob-pae-dev
+  DEPLOYMENT: ms-chao
 
 jobs:
   build-push:
     runs-on: ubuntu-latest
-
     steps:
       - name: Descargar el código
         uses: actions/checkout@v5
@@ -27,3 +28,19 @@ jobs:
 
       - name: Subir imagen
         run: docker push $IMAGEN:${{ github.run_id }}
+
+  deploy:
+    needs: build-push
+    runs-on: ubuntu-latest
+    steps:
+      - name: Instalar oc
+        run: curl -sL https://mirror.openshift.com/pub/openshift-v4/clients/ocp/stable/openshift-client-linux.tar.gz | sudo tar -xz -C /usr/local/bin oc
+
+      - name: Login en OpenShift
+        run: oc login --token="${{ secrets.OPENSHIFT_TOKEN }}" --server="${{ secrets.OPENSHIFT_SERVER }}"
+
+      - name: Actualizar imagen del Deployment
+        run: oc set image deployment/$DEPLOYMENT $DEPLOYMENT=$IMAGEN:${{ github.run_id }} -n $NAMESPACE
+
+      - name: Esperar el rollout
+        run: oc rollout status deployment/$DEPLOYMENT -n $NAMESPACE --timeout=180s
